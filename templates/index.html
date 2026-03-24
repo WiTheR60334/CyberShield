@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CyberSec Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="scan-line"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">CYBER<span class="accent">SEC</span></span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <p class="tagline">SECURITY TOOLKIT // v2.1.0 // ALL SYSTEMS OPERATIONAL</p>
+    <div class="status-bar">
+      <span class="status-dot active"></span><span>SHIELD ACTIVE</span>
+      <span class="status-dot active"></span><span>SCANNER READY</span>
+      <span class="status-dot active"></span><span>FIREWALL ONLINE</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="antivirus"><span class="tab-icon">⬡</span> ANTIVIRUS</button>
+  <button class="tab-btn" data-tab="keylogger"><span class="tab-icon">⬡</span> ANTI-KEYLOGGER</button>
+  <button class="tab-btn" data-tab="firewall"><span class="tab-icon">⬡</span> FIREWALL</button>
+  <button class="tab-btn" data-tab="password"><span class="tab-icon">⬡</span> PASSWORD</button>
+  <button class="tab-btn" data-tab="encrypt"><span class="tab-icon">⬡</span> ENCRYPT</button>
+  <button class="tab-btn" data-tab="totp"><span class="tab-icon">⬡</span> 2FA / TOTP</button>
+</nav>
+
+<main class="container">
+
+  <!-- ══ TAB 1 · ANTIVIRUS ══ -->
+  <section id="tab-antivirus" class="tab-panel active">
+    <div class="panel-header">
+      <h2>ANTIVIRUS / FILE SCANNER</h2>
+      <p>Deep scan: hash matching · magic bytes · extension risk · malware patterns · entropy analysis</p>
+    </div>
+
+    <div class="upload-zone" id="uploadZone">
+      <div class="upload-icon">⬡</div>
+      <p class="upload-label">DROP FILE HERE OR CLICK TO BROWSE</p>
+      <p class="upload-sub">Max 32 MB · All file types accepted</p>
+      <input type="file" id="avFile" hidden />
+    </div>
+
+    <button class="btn btn-primary" id="avScanBtn" disabled>▶ SCAN FILE</button>
+
+    <div id="avProgress" class="av-progress hidden">
+      <div class="av-progress-bar"><div class="av-progress-fill" id="avProgressFill"></div></div>
+      <span id="avProgressLabel">Initializing scanner…</span>
+    </div>
+
+    <div id="avResult" class="hidden"></div>
+
+    <div class="info-box">
+      <h4>DETECTION METHODS</h4>
+      <ul>
+        <li><strong>Hash Matching</strong> — SHA-256 against known malware database</li>
+        <li><strong>Magic Bytes</strong> — Real file type detection (PE, ELF, Mach-O, OLE2…)</li>
+        <li><strong>Extension Risk</strong> — 20+ dangerous extensions flagged by severity</li>
+        <li><strong>Pattern Scan</strong> — 15+ regex rules: EICAR, RATs, ransomware, backdoors</li>
+        <li><strong>Entropy Analysis</strong> — High entropy flags packed/encrypted payloads</li>
+        <li><strong>Disguise Detection</strong> — Extension/magic-byte mismatch</li>
+      </ul>
+      <p class="tip">💡 Create a text file containing <code>X5O!P%@AP[4\PZX54(P^)7CC)7}</code> and upload it to test.</p>
+    </div>
+  </section>
+
+  <!-- ══ TAB 2 · ANTI-KEYLOGGER ══ -->
+  <section id="tab-keylogger" class="tab-panel hidden">
+    <div class="panel-header">
+      <h2>ANTI-KEYLOGGER KEYBOARD</h2>
+      <p>Click the on-screen keys — no physical keystrokes logged.</p>
+    </div>
+    <div class="osk-output-wrap">
+      <label class="field-label">SECURE INPUT FIELD</label>
+      <div class="osk-output-row">
+        <input type="text" id="oskOutput" class="field" placeholder="Click keys below to type…" readonly />
+        <button class="btn btn-sm" id="oskCopy">COPY</button>
+        <button class="btn btn-sm btn-danger" id="oskClear">CLR</button>
+      </div>
+    </div>
+    <div class="osk-wrap" id="osk"></div>
+    <div class="osk-actions">
+      <label class="toggle-wrap"><input type="checkbox" id="capsToggle" /><span class="toggle-label">CAPS LOCK</span></label>
+      <label class="toggle-wrap"><input type="checkbox" id="shiftToggle" /><span class="toggle-label">SHIFT</span></label>
+    </div>
+    <div class="info-box">
+      <h4>HOW IT WORKS</h4>
+      <p>Keyloggers capture <em>physical</em> keyboard events. This virtual keyboard uses only <code>click</code> events — invisible to most keyloggers.</p>
+    </div>
+  </section>
+
+  <!-- ══ TAB 3 · FIREWALL SIMULATOR v2 ══ -->
+  <section id="tab-firewall" class="tab-panel hidden">
+    <div class="panel-header">
+      <h2>FIREWALL SIMULATOR <span class="badge-new">v2</span></h2>
+      <p>Stateful packet filtering with protocol, CIDR, port ranges, direction, and traffic logging.</p>
+    </div>
+
+    <!-- Stats row -->
+    <div class="fw-stats-row">
+      <div class="fw-stat">
+        <span class="fw-stat-num" id="statTotal">0</span>
+        <span class="fw-stat-label">TOTAL PACKETS</span>
+      </div>
+      <div class="fw-stat allowed">
+        <span class="fw-stat-num" id="statAllowed">0</span>
+        <span class="fw-stat-label">ALLOWED</span>
+      </div>
+      <div class="fw-stat blocked">
+        <span class="fw-stat-num" id="statBlocked">0</span>
+        <span class="fw-stat-label">BLOCKED</span>
+      </div>
+      <div class="fw-stat">
+        <span class="fw-stat-num" id="statRules">0</span>
+        <span class="fw-stat-label">ACTIVE RULES</span>
+      </div>
+    </div>
+
+    <div class="fw-main-grid">
+      <!-- LEFT: Rule builder -->
+      <div class="fw-left-panel">
+        <div class="fw-panel-head">
+          <h3 class="section-title">RULE TABLE</h3>
+          <div class="fw-head-actions">
+            <button class="btn btn-sm" id="fwPresetBtn">⬡ LOAD PRESETS</button>
+            <button class="btn btn-sm btn-danger" id="fwClearBtn">✕ CLEAR ALL</button>
+          </div>
+        </div>
+
+        <div class="fw-rules-list" id="fwRulesList">
+          <p class="fw-empty-msg">No rules defined — default policy: <strong>ALLOW ALL</strong></p>
+        </div>
+
+        <!-- Add rule form -->
+        <div class="fw-add-form">
+          <h4 class="fw-add-title">+ NEW RULE</h4>
+          <div class="fw-form-grid">
+            <div class="fw-form-cell">
+              <label class="field-label">RULE NAME</label>
+              <input type="text" class="field field-sm" id="fwName" placeholder="e.g. Block SSH" />
+            </div>
+            <div class="fw-form-cell">
+              <label class="field-label">PROTOCOL</label>
+              <select class="field field-sm" id="fwProtocol">
+                <option value="ANY">ANY</option>
+                <option value="TCP">TCP</option>
+                <option value="UDP">UDP</option>
+                <option value="ICMP">ICMP</option>
+              </select>
+            </div>
+            <div class="fw-form-cell">
+              <label class="field-label">DIRECTION</label>
+              <select class="field field-sm" id="fwDirection">
+                <option value="BOTH">BOTH</option>
+                <option value="INBOUND">INBOUND</option>
+                <option value="OUTBOUND">OUTBOUND</option>
+              </select>
+            </div>
+            <div class="fw-form-cell">
+              <label class="field-label">ACTION</label>
+              <select class="field field-sm" id="fwAction">
+                <option value="allow">✅ ALLOW</option>
+                <option value="block">🚫 BLOCK</option>
+              </select>
+            </div>
+            <div class="fw-form-cell">
+              <label class="field-label">SOURCE IP / CIDR</label>
+              <input type="text" class="field field-sm" id="fwSrcIp" placeholder="* or 192.168.1.0/24" />
+            </div>
+            <div class="fw-form-cell">
+              <label class="field-label">DEST IP / CIDR</label>
+              <input type="text" class="field field-sm" id="fwDstIp" placeholder="* or 10.0.0.0/8" />
+            </div>
+            <div class="fw-form-cell">
+              <label class="field-label">DEST PORT / RANGE</label>
+              <input type="text" class="field field-sm" id="fwDstPort" placeholder="* or 80 or 8000-9000" />
+            </div>
+            <div class="fw-form-cell fw-form-btn-cell">
+              <button class="btn btn-primary" id="fwAddBtn">+ ADD RULE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Packet tester + log -->
+      <div class="fw-right-panel">
+        <h3 class="section-title">PACKET SIMULATOR</h3>
+
+        <div class="fw-pkt-form">
+          <div class="fw-pkt-row">
+            <div>
+              <label class="field-label">SOURCE IP</label>
+              <input type="text" class="field" id="fwTestSrcIp" value="192.168.1.100" />
+            </div>
+            <div class="fw-pkt-arrow">→</div>
+            <div>
+              <label class="field-label">DEST IP</label>
+              <input type="text" class="field" id="fwTestDstIp" value="10.0.0.5" />
+            </div>
+          </div>
+          <div class="fw-pkt-row">
+            <div>
+              <label class="field-label">PROTOCOL</label>
+              <select class="field" id="fwTestProto">
+                <option>TCP</option><option>UDP</option><option>ICMP</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">DEST PORT</label>
+              <input type="text" class="field" id="fwTestPort" value="22" />
+            </div>
+            <div>
+              <label class="field-label">DIRECTION</label>
+              <select class="field" id="fwTestDir">
+                <option>INBOUND</option><option>OUTBOUND</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="fwTestBtn">▶ SIMULATE PACKET</button>
+
+        <!-- Animated packet flow -->
+        <div id="fwPacketFlow" class="fw-packet-flow hidden">
+          <div class="fw-flow-diagram">
+            <div class="fw-flow-node src-node">
+              <div class="fw-flow-icon">💻</div>
+              <div class="fw-flow-label" id="fwFlowSrc">—</div>
+            </div>
+            <div class="fw-flow-line">
+              <div class="fw-flow-packet" id="fwFlowPacket"></div>
+              <div class="fw-flow-rule-label" id="fwFlowRule"></div>
+            </div>
+            <div class="fw-flow-node fw-wall">
+              <div class="fw-flow-icon">🔥</div>
+              <div class="fw-flow-label">FIREWALL</div>
+            </div>
+            <div class="fw-flow-line" id="fwRightLine">
+              <div class="fw-flow-packet right" id="fwFlowPacket2"></div>
+            </div>
+            <div class="fw-flow-node dst-node" id="fwFlowDstNode">
+              <div class="fw-flow-icon" id="fwFlowDstIcon">🖥</div>
+              <div class="fw-flow-label" id="fwFlowDst">—</div>
+            </div>
+          </div>
+          <div class="fw-verdict" id="fwVerdict"></div>
+        </div>
+
+        <!-- Traffic log -->
+        <div class="fw-log-header">
+          <h3 class="section-title" style="margin-bottom:0">TRAFFIC LOG</h3>
+          <button class="btn btn-sm" id="fwClearLogBtn">CLEAR LOG</button>
+        </div>
+        <div class="fw-log" id="fwLog">
+          <p class="fw-empty-msg">No packets tested yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common ports reference -->
+    <div class="fw-ports-ref">
+      <h4 class="section-title" style="font-size:11px">COMMON PORT REFERENCE</h4>
+      <div class="fw-ports-grid">
+        <span class="fw-port-chip" onclick="setTestPort('21')">FTP:21</span>
+        <span class="fw-port-chip" onclick="setTestPort('22')">SSH:22</span>
+        <span class="fw-port-chip" onclick="setTestPort('23')">Telnet:23</span>
+        <span class="fw-port-chip" onclick="setTestPort('25')">SMTP:25</span>
+        <span class="fw-port-chip" onclick="setTestPort('53')">DNS:53</span>
+        <span class="fw-port-chip" onclick="setTestPort('80')">HTTP:80</span>
+        <span class="fw-port-chip" onclick="setTestPort('110')">POP3:110</span>
+        <span class="fw-port-chip" onclick="setTestPort('143')">IMAP:143</span>
+        <span class="fw-port-chip" onclick="setTestPort('443')">HTTPS:443</span>
+        <span class="fw-port-chip" onclick="setTestPort('445')">SMB:445</span>
+        <span class="fw-port-chip" onclick="setTestPort('3306')">MySQL:3306</span>
+        <span class="fw-port-chip" onclick="setTestPort('3389')">RDP:3389</span>
+        <span class="fw-port-chip" onclick="setTestPort('5432')">PgSQL:5432</span>
+        <span class="fw-port-chip" onclick="setTestPort('6379')">Redis:6379</span>
+        <span class="fw-port-chip" onclick="setTestPort('8080')">HTTP-Alt:8080</span>
+        <span class="fw-port-chip" onclick="setTestPort('27017')">Mongo:27017</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TAB 4 · PASSWORD ══ -->
+  <section id="tab-password" class="tab-panel hidden">
+    <div class="panel-header">
+      <h2>PASSWORD STRENGTH CHECKER &amp; GENERATOR</h2>
+      <p>Real-time analysis + cryptographically secure generation.</p>
+    </div>
+    <div class="pw-grid">
+      <div class="pw-checker">
+        <h3 class="section-title">STRENGTH CHECKER</h3>
+        <label class="field-label">YOUR PASSWORD</label>
+        <div class="pw-input-row">
+          <input type="password" class="field" id="pwInput" placeholder="Type a password…" autocomplete="off" />
+          <button class="btn btn-sm" id="pwToggleVis" title="Show/hide">👁</button>
+        </div>
+        <div class="strength-meter">
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <span class="strength-label" id="strengthLabel">—</span>
+        </div>
+        <ul class="pw-feedback" id="pwFeedback"></ul>
+        <div class="pw-entropy" id="pwEntropy"></div>
+      </div>
+      <div class="pw-generator">
+        <h3 class="section-title">GENERATOR</h3>
+        <label class="field-label">LENGTH: <span id="genLenLabel">18</span></label>
+        <input type="range" class="range-slider" id="genLen" min="12" max="64" value="18" />
+        <button class="btn btn-primary" id="genBtn">⟳ GENERATE PASSWORD</button>
+        <div class="gen-output-wrap">
+          <input type="text" class="field" id="genOutput" placeholder="Generated password…" readonly />
+          <button class="btn btn-sm" id="genCopy">COPY</button>
+        </div>
+        <div class="gen-strength" id="genStrength"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TAB 5 · ENCRYPT ══ -->
+  <section id="tab-encrypt" class="tab-panel hidden">
+    <div class="panel-header">
+      <h2>ENCRYPT / DECRYPT MESSAGE</h2>
+      <p>AES-128 (Fernet) + PBKDF2-HMAC-SHA256 key derivation (480,000 iterations).</p>
+    </div>
+    <div class="enc-grid">
+      <div class="enc-panel">
+        <h3 class="section-title">🔒 ENCRYPT</h3>
+        <label class="field-label">PLAINTEXT</label>
+        <textarea class="field field-ta" id="encPlain" placeholder="Enter message to encrypt…"></textarea>
+        <label class="field-label">PASSWORD</label>
+        <input type="password" class="field" id="encPassword" placeholder="Encryption password…" />
+        <button class="btn btn-primary" id="encBtn">ENCRYPT →</button>
+        <label class="field-label">CIPHERTEXT</label>
+        <textarea class="field field-ta mono" id="encOutput" readonly placeholder="Encrypted output…"></textarea>
+        <button class="btn btn-sm" id="encCopy">COPY CIPHERTEXT</button>
+      </div>
+      <div class="enc-panel">
+        <h3 class="section-title">🔓 DECRYPT</h3>
+        <label class="field-label">CIPHERTEXT</label>
+        <textarea class="field field-ta mono" id="decCipher" placeholder="Paste ciphertext here…"></textarea>
+        <label class="field-label">PASSWORD</label>
+        <input type="password" class="field" id="decPassword" placeholder="Decryption password…" />
+        <button class="btn btn-primary" id="decBtn">DECRYPT →</button>
+        <label class="field-label">PLAINTEXT</label>
+        <textarea class="field field-ta" id="decOutput" readonly placeholder="Decrypted message…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TAB 6 · 2FA ══ -->
+  <section id="tab-totp" class="tab-panel hidden">
+    <div class="panel-header">
+      <h2>TWO-FACTOR AUTHENTICATION (TOTP)</h2>
+      <p>Generate a TOTP secret, scan the QR code, then verify a 6-digit token.</p>
+    </div>
+    <div class="totp-grid">
+      <div class="totp-setup">
+        <h3 class="section-title">SETUP</h3>
+        <button class="btn btn-primary" id="totpGenBtn">⟳ GENERATE NEW SECRET</button>
+        <div id="totpSetup" class="totp-setup-box hidden">
+          <div class="qr-wrap"><img id="totpQr" src="" alt="QR Code" /></div>
+          <p class="field-label">SECRET KEY</p>
+          <div class="secret-row">
+            <input type="text" class="field mono" id="totpSecret" readonly />
+            <button class="btn btn-sm" id="totpCopySecret">COPY</button>
+          </div>
+          <p class="tip">Scan with Google Authenticator, Authy, or any TOTP app.</p>
+        </div>
+      </div>
+      <div class="totp-verify">
+        <h3 class="section-title">VERIFY TOKEN</h3>
+        <label class="field-label">SECRET KEY</label>
+        <input type="text" class="field mono" id="verifySecret" placeholder="Paste secret here…" />
+        <label class="field-label">6-DIGIT TOKEN</label>
+        <input type="text" class="field mono large-input" id="verifyToken" placeholder="000000" maxlength="6" />
+        <button class="btn btn-primary" id="verifyBtn">▶ VERIFY</button>
+        <div id="verifyResult" class="result-box hidden"></div>
+        <div class="totp-timer">
+          <span class="field-label">TOKEN VALID FOR</span>
+          <div class="timer-wrap">
+            <svg class="timer-ring" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15" fill="none" stroke="var(--border)" stroke-width="3"/>
+              <circle cx="18" cy="18" r="15" fill="none" stroke="var(--accent)" stroke-width="3"
+                      stroke-dasharray="94.25" id="timerCircle" stroke-dashoffset="0"
+                      stroke-linecap="round" transform="rotate(-90 18 18)"/>
+            </svg>
+            <span id="timerSeconds" class="timer-seconds">30</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer><p>CyberSec Toolkit · Flask + Python · Educational purposes only</p></footer>
+<div id="toast" class="toast hidden"></div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
