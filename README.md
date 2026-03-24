@@ -1,8 +1,4 @@
-Here's a comprehensive README for your CyberSec Toolkit project. It covers all implemented features, the algorithms used, and how each component works.
-
----
-
-# 🔐 CyberSec Toolkit
+# 🔐 CyberShield
 
 A web‑based cybersecurity toolkit built with Flask (Python) and modern frontend technologies.  
 It includes six essential security tools: **Antivirus Scanner**, **Anti‑Keylogger Virtual Keyboard**, **Firewall Simulator**, **Password Strength Checker & Generator**, **Message Encryption/Decryption**, and **Two‑Factor Authentication (TOTP)**.
@@ -155,7 +151,7 @@ The UI shows an animated packet flow, the verdict, and which rule was applied. A
 Implements the **Time‑based One‑Time Password** (TOTP) algorithm per RFC 6238.
 
 - **Secret generation**: `pyotp.random_base32()` produces a 160‑bit base32 secret.
-- **Provisioning URI**: `otpauth://totp/CyberSec%20Toolkit:user@cybersec.app?secret=...&issuer=CyberSec%20Toolkit` – this is used to generate a QR code.
+- **Provisioning URI**: `otpauth://totp/CyberShield:user@cybersec.app?secret=...&issuer=CyberShield` – this is used to generate a QR code.
 - **QR code**: Generated with the `qrcode` library and returned as base64 image.
 - **Verification**:  
   - User enters the 6‑digit token from their authenticator app.
@@ -182,7 +178,7 @@ The frontend includes a countdown timer (30‑second window) to help users.
    ```
 3. **Install dependencies**:
    ```bash
-   pip install flask cryptography pyotp qrcode[pil] pillow werkzeug
+   pip install -r requirements.txt
    ```
 4. **Run the application**:
    ```bash
@@ -195,7 +191,7 @@ The frontend includes a countdown timer (30‑second window) to help users.
 ## 📂 Project Structure
 
 ```
-cyber_toolkit/
+CyberShield/
 ├── app.py                     # Flask backend with all API endpoints
 ├── templates/
 │   └── index.html             # Main HTML template
@@ -205,6 +201,8 @@ cyber_toolkit/
 │   └── js/
 │       └── main.js            # Frontend JavaScript (tabs, interactions, API calls)
 └── uploads/                   # Temporary folder for uploaded files (auto‑created)
+└── README.md
+└── requirements.txt
 ```
 
 ---

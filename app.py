@@ -1,5 +1,5 @@
 """
-CyberSec Toolkit - Flask web application with 6 cybersecurity tools.
+CyberShield - Flask web application with 6 cybersecurity tools.
 Install: pip install flask cryptography pyotp qrcode[pil] pillow
 """
 
@@ -372,7 +372,7 @@ def api_decrypt():
 @app.route("/api/2fa/generate")
 def api_2fa_generate():
     secret = pyotp.random_base32()
-    uri    = pyotp.TOTP(secret).provisioning_uri(name="user@cybersec.app", issuer_name="CyberSec Toolkit")
+    uri    = pyotp.TOTP(secret).provisioning_uri(name="user@CyberShield.app", issuer_name="CyberShield")
     buf = io.BytesIO()
     qrcode.make(uri).save(buf, format="PNG")
     return jsonify({"secret": secret, "qr": base64.b64encode(buf.getvalue()).decode()})
